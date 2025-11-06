@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<!-- Huvudrubrik på startsidan -->
+<h1>Välkommen till min startsida!</h1>
+
+<!-- Visar vilket användarnamn som är inloggat -->
+<!-- ${#authentication.name} hämtar namnet från Spring Security -->
+<p>Du är inloggad som <b th:text="${#authentication.name}"></b></p>
+
+<!-- Den här länken syns bara om användaren har rollen ADMIN -->
+<!-- hasRole('ADMIN') betyder att bara administratörer får se den -->
+<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+    <a th:href="@{/admin}">Gå till Adminsidan</a>
+</div>
+
+<!-- Formulär för att logga ut -->
+<!-- När man klickar på knappen skickas ett POST-anrop till /logout som Spring sköter -->
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logga ut</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+</head>
+<body>
+<h1>Adminsida 👑</h1>
+<p>Endast för användare med rollen <b>ADMIN</b>.</p>
+
+<!-- Länk tillbaka -->
+<a th:href="@{/home}">Tillbaka till startsidan</a>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logga ut</button>
+</form>
+</body>
+</html>

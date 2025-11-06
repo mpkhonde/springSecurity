@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Logga in</title>
+</head>
+<body>
+<!-- Rubrik på inloggningssidan -->
+<h2>Logga in</h2>
+
+<!-- Formuläret skickar användarnamn och lösenord till /login -->
+<!-- Spring Security tar emot det och sköter själva inloggningen -->
+<form th:action="@{/login}" method="post">
+
+    <!-- Fält för användarnamn -->
+    <div>
+        <label for="username">Användarnamn:</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+
+    <!-- Fält för lösenord -->
+    <div>
+        <label for="password">Lösenord:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <!-- Knapp för att logga in -->
+    <button type="submit">Logga in</button>
+
+    <!-- Visar felmeddelande om inloggningen misslyckas -->
+    <!-- param.error betyder att /login?error har skickats från Spring -->
+    <div th:if="${param.error}">
+        <p style="color:red;">Felaktigt användarnamn eller lösenord</p>
+    </div>
+
+    <!-- Visar meddelande när användaren har loggat ut -->
+    <!-- param.logout betyder att /login?logout har skickats -->
+    <div th:if="${param.logout}">
+        <p style="color:green;">Du har loggats ut</p>
+    </div>
+</form>
+</body>
+</html>
